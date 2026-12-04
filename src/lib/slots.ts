@@ -25,7 +25,7 @@ export function endTimeFor(
 
 function resolveDayWindows(
   date: string,
-  doctor?: Pick<Doctor, "windows" | "schedule">,
+  doctor?: Partial<Pick<Doctor, "windows" | "schedule">>,
 ): DoctorWindow[] {
   if (doctor?.schedule && doctor.schedule.length > 0) {
     return windowsForDate(doctor.schedule, date);
@@ -34,7 +34,7 @@ function resolveDayWindows(
 }
 
 function resolveWorkDays(
-  doctor?: Pick<Doctor, "workDays" | "schedule">,
+  doctor?: Partial<Pick<Doctor, "workDays" | "schedule">>,
 ): number[] {
   if (doctor?.schedule && doctor.schedule.length > 0) {
     return workDaysFromSchedule(doctor.schedule);
@@ -44,7 +44,7 @@ function resolveWorkDays(
 
 export function buildDaySlots(
   date: string,
-  doctor?: Pick<Doctor, "windows" | "slotMinutes" | "schedule">,
+  doctor?: Partial<Pick<Doctor, "windows" | "slotMinutes" | "schedule">>,
 ): string[] {
   const windows = resolveDayWindows(date, doctor);
   const slotMinutes = doctor?.slotMinutes ?? clinic.slotMinutes;
@@ -71,7 +71,7 @@ export function isWorkDay(
 /** Fecha estrictamente anterior al día de hoy en TZ del consultorio. */
 export function isClinicDatePast(
   date: string,
-  doctor?: Pick<Doctor, "timezone">,
+  doctor?: Partial<Pick<Doctor, "timezone">>,
   now = new Date(),
 ): boolean {
   const timezone = doctor?.timezone ?? clinic.timezone;
@@ -87,7 +87,7 @@ export function isClinicDatePast(
 export function isSlotBookable(
   date: string,
   startTime: string,
-  doctor?: Pick<Doctor, "timezone">,
+  doctor?: Partial<Pick<Doctor, "timezone">>,
   now = new Date(),
 ): boolean {
   const timezone = doctor?.timezone ?? clinic.timezone;
@@ -102,9 +102,11 @@ export function isSlotBookable(
 export function availableSlotsForDate(
   date: string,
   appointments: Appointment[],
-  doctor?: Pick<
-    Doctor,
-    "windows" | "slotMinutes" | "workDays" | "timezone" | "schedule"
+  doctor?: Partial<
+    Pick<
+      Doctor,
+      "windows" | "slotMinutes" | "workDays" | "timezone" | "schedule"
+    >
   >,
   now = new Date(),
 ): string[] {
@@ -124,9 +126,8 @@ export function availableSlotsForDate(
 }
 
 export function bookableDates(
-  doctor?: Pick<
-    Doctor,
-    "workDays" | "timezone" | "bookingHorizonDays" | "schedule"
+  doctor?: Partial<
+    Pick<Doctor, "workDays" | "timezone" | "bookingHorizonDays" | "schedule">
   >,
   now = new Date(),
 ): string[] {
@@ -146,14 +147,16 @@ export function bookableDates(
 /** Work days in the horizon that still have at least one free slot. */
 export function datesWithAvailability(
   appointments: Appointment[],
-  doctor?: Pick<
-    Doctor,
-    | "windows"
-    | "slotMinutes"
-    | "workDays"
-    | "timezone"
-    | "bookingHorizonDays"
-    | "schedule"
+  doctor?: Partial<
+    Pick<
+      Doctor,
+      | "windows"
+      | "slotMinutes"
+      | "workDays"
+      | "timezone"
+      | "bookingHorizonDays"
+      | "schedule"
+    >
   >,
   now = new Date(),
 ): string[] {

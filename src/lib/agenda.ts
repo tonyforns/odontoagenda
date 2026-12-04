@@ -125,9 +125,8 @@ export function groupDayAppointmentsByPeriod(
 export function buildDaySchedule(
   date: string,
   appointments: Appointment[],
-  doctor?: Pick<
-    Doctor,
-    "windows" | "slotMinutes" | "schedule" | "timezone"
+  doctor?: Partial<
+    Pick<Doctor, "windows" | "slotMinutes" | "schedule" | "timezone">
   >,
   now = new Date(),
 ): DaySlot[] {

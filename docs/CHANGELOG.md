@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-11-19 (fix tsc slots parciales)
+
+- `slots`/`agenda`: params de doctor con `Partial<Pick<…>>` para no exigir `schedule` en tests/mocks.
+
 ## 2026-11-12 (agenda scroll a hora actual)
 
 - Consultorio: al abrir el día de hoy, la lista de turnos hace scroll al horario actual y lo marca con badge **Ahora**.
